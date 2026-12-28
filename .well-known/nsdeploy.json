@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "insider_signal_desk",
+      "front_man": "desk_front",
+      "aliases": [
+        "insider_signal_desk",
+        "desk_front"
+      ],
+      "url": "insider_signal_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
