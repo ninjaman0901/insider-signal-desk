@@ -1,0 +1,82 @@
+{
+  "brand": "Insider Signal Desk Assistant",
+  "networks": [
+    {
+      "name": "insider_signal_desk",
+      "front_man": "desk_front",
+      "hocon": "./insider_signal_desk.network.json",
+      "description": "Ask about today's SEC Form 4 insider buys and sells, look up a ticker, or get a skeptic check. Honest zero-result days included.",
+      "tags": [
+        "agentified-website",
+        "finance",
+        "sec-edgar"
+      ],
+      "sample_queries": [
+        "What are today's top insider buys?",
+        "Any insider signal for JUSH?",
+        "Show only buys, insiders spending their own money.",
+        "Why should I be skeptical of the top signal?",
+        "Should I buy this stock tomorrow?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Reads are shared with other agent sites via bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "insider_signal_desk",
+    "front_man": "desk_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "insider_signal_desk",
+        "front_man": "desk_front",
+        "aliases": [
+          "insider_signal_desk",
+          "desk_front"
+        ],
+        "url": "insider_signal_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_brief",
+      "lookup_ticker",
+      "get_buys",
+      "skeptic_check",
+      "set_filter"
+    ]
+  }
+}

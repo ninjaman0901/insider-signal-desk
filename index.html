@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insider Signal Desk — Open Agentic Website</title>
+<link rel="stylesheet" href="assistant.css">
+<style>
+:root{--ns-primary:#0f4c5c;--ns-accent:#9a3412}
+body{font-family:Georgia,serif;margin:0;background:#f7f3ea;color:#1c2428}
+header{background:#0f4c5c;color:#fff;padding:28px 5vw}
+header h1{margin:0;font-size:34px} header p{opacity:.9}
+main{padding:20px 5vw;max-width:1100px;margin:auto}
+.filters button{margin-right:8px;padding:8px 14px;border-radius:999px;border:1px solid #0f4c5c;background:#fff;cursor:pointer}
+#signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001}
+.card h3 span{color:#fff;background:#15803d;border-radius:6px;padding:2px 8px;font-size:12px}
+.card.sell h3 span{background:#b91c1c}.zh{color:#555}.zero{background:#fff7ed;padding:16px;border-radius:12px}
+.assistant{background:#fff;border-radius:16px;padding:20px;margin:24px 0}
+</style></head><body>
+<header><h1>Insider Signal Desk</h1>
+<p>SEC EDGAR Form 4 insider buys &amp; sells, briefed by a five-agent network other agent websites can call.</p>
+<p id="meta">Loading live brief…</p></header>
+<main>
+<div class="filters"><button data-filter="all">All signals</button><button data-filter="buy">Buys only</button><button data-filter="sell">Sells</button></div>
+<section id="signals"><p>Loading…</p></section>
+<p>Honest by design: scan scope and source are always shown; zero-result days say so plainly. Signal scores are heuristics, not investment advice. Built on the Insider Signal Daily EDGAR data layer (Dec 2026); the agent network, actions and discovery layer are new for this challenge.</p>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the Desk</h2>
+  <p>Front desk routes to filings scout, signal filter, brief writer and skeptic agents.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+  <p id="assistant-status" role="status">Connecting the assistant…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</body></html>
